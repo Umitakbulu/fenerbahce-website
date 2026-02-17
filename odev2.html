@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FENERBAHCE SPOR KULUBU</title>
+  <style>
+    :root{
+      --navy: #001f3f; /* lacivert */
+      --yellow: #ffd800; /* sarı */
+      --glass: rgba(255,255,255,0.06);
+    }
+
+    /* Genel sayfa çizgili arkaplan: çapraz tekrar eden çizgiler */
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: repeating-linear-gradient(135deg,
+        var(--navy) 0 48px,
+        var(--yellow) 48px 96px
+      );
+      color: #fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+    }
+
+    /* Basit bir container */
+    .container{
+      width:min(1100px, 94%);
+      margin:2rem auto;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      background: linear-gradient(0deg, rgba(0,0,0,0.15), rgba(255,255,255,0.02));
+      padding:0.75rem 1rem;
+      border-radius:14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:0.75rem;
+    }
+
+    .logo{
+      width:44px;
+      height:44px;
+      border-radius:8px;
+      background: linear-gradient(135deg, var(--yellow), #ffe84d);
+      display:grid;
+      place-items:center;
+      color:var(--navy);
+      font-weight:700;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    nav a{
+      color: rgba(255,255,255,0.92);
+      text-decoration:none;
+      margin-left:0.75rem;
+      font-weight:600;
+      letter-spacing:0.2px;
+    }
+
+    /* Hero alanı */
+    .hero{
+      margin-top:1.25rem;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:1.25rem;
+      align-items:start;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      padding:1.25rem;
+      border-radius:12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    h1{margin:0 0 0.5rem 0; font-size:1.6rem}
+    p.lead{margin:0 0 1rem 0; color:rgba(255,255,255,0.88)}
+
+    /* Accent buton */
+    .btn{
+      display:inline-block;
+      padding:0.6rem 0.95rem;
+      border-radius:10px;
+      background: linear-gradient(90deg,var(--navy), #073763);
+      color:var(--yellow);
+      font-weight:700;
+      text-decoration:none;
+      border:2px solid rgba(255,255,255,0.06);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.28);
+    }
+
+    /* Küçük sağ sütun */
+    .side{
+      position:sticky;
+      top:1rem;
+    }
+
+    /* Kart içindeki küçük öğeler */
+    .meta{display:flex;gap:.5rem;align-items:center;font-size:.9rem;color:rgba(255,255,255,0.85)}
+
+    /* Alt bölüm kartları */
+    .grid{
+      margin-top:1rem;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:1rem;
+    }
+
+    /* Footer */
+    footer{
+      margin-top:auto;
+      padding:1rem 0;
+      text-align:center;
+      color:rgba(255,255,255,0.85);
+      font-size:0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .side{position:static}
+    }
+
+    /* İnce çizgi animasyonu (isteğe bağlı) */
+    .striped-anim{
+      background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 24px, transparent 24px 48px);
+      animation: float 8s linear infinite;
+    }
+
+    @keyframes float{
+      from{background-position:0 0}
+      to{background-position:400px 400px}
+    }
+
+  
+    /* Top centered logo */
+    .top-logo{position:fixed;left:50%;transform:translateX(-50%);top:14px;z-index:999;display:flex;align-items:center;justify-content:center}
+    .top-logo .logo-lg{width:100px;height:100px;border-radius:12px;background:linear-gradient(135deg,var(--yellow),#ffe84d);color:var(--navy);font-weight:800;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,0.3);border:2px solid rgba(255,255,255,0.06)}
+    /* Add space so top logo doesn't overlap content */
+    body{padding-top:84px}
+  </style>
+</head>
+<body>
+  <div class="top-logo">
+   <img src="c:\Users\yasir\Downloads\fenerbahce.logo.jpg" alt="Logo" class="logo-lg">
+
+  </div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">FB</div>
+        <div>
+          <div style="font-weight:800">FENERBAHCE</div>
+          <div style="font-size:.78rem;color:rgba(255,255,255,0.8)">FENERBAHCE SPOR KULUBU</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#">Ana Sayfa</a>
+        <a href="#">Hakkında</a>
+        <a href="#">İletişim</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="card striped-anim">
+        <h1> FENERBAHCE</h1>
+        <p class="lead">Fenerbahçe erkek futbol takımı, Fenerbahçe Spor Kulübü'nün Süper Lig'de mücadele eden profesyonel futbol takımıdır.[2] Kulübün futbol dışında faaliyet gösterdiği diğer spor dalları basketbol, voleybol, atletizm, boks, kürek, yelken, yüzme ve masa tenisidir. Fenerbahçe futbol takımı, iç saha maçlarını İstanbul Kadıköy'de bulunan 50.530 kişilik Fenerbahçe Şükrü Saracoğlu Stadyumu'nda yapmaktadır.[2][3] 1907 yılında bir futbol kulübü olarak kurulan Fenerbahçe, Türkiye futbol tarihinin başarılı ve en çok taraftarı olan spor kulüplerinden birisidir..</p>
+ <p class="lead">Fenerbahçe Futbol Takımı, Türk futbol tarihinin ilk uluslararası başarısı olan Balkan Kupası'nı (1966-67) kazanmıştır. UEFA Kupa Galipleri Kupası'nda (1963-64) çeyrek final oynamış, 2008 yılında ise UEFA Şampiyonlar Ligi çeyrek finaline kadar yükselmiştir. Ayrıca 2012-13 sezonunda UEFA Avrupa Ligi'nde yarı finale çıkmıştır. 28 kez futbol şampiyonu olarak (19 Süper Lig, 6 Millî Küme, 3 Türkiye Futbol Şampiyonası) Türk futbol tarihinde en çok millî şampiyonluk yaşamış futbol takımıdır.[3][4][5] U-15 takımı 2011 yılında Avrupa şampiyonu olmuştur</p>
+
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+         
+          <a class="btn" href="#" style="background:rgba(255,255,255,0.06);color:#fff;border:1px solid rgba(255,255,255,0.06)">Daha Fazla</a>
+        </div>
+
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="card">
+          <div class="meta">🟡 Renk: <strong style="margin-left:.4rem">Sarı</strong></div>
+          <div class="meta">🔵 Renk: <strong style="margin-left:.4rem">Lacivert</strong></div>
+
+          <hr style="border:none;margin:.8rem 0;border-top:1px solid rgba(255,255,255,0.04)">
+
+         
+      </aside>
+    </main>
+
+    <footer>
+   
+    </footer>
+  </div>
+
+  <script>
+    // Dinamik yıl
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Basit interaktivite: çizgi kalınlığını değiştir
+    const range = document.getElementById('thickness');
+    const apply = document.getElementById('apply');
+    apply.addEventListener('click', () => {
+      const v = parseInt(range.value,10);
+      document.body.style.background = `repeating-linear-gradient(135deg, var(--navy) 0 ${v}px, var(--yellow) ${v}px ${v*2}px)`;
+      // küçük bildirim
+      apply.textContent = 'Uygulandı ✓';
+      setTimeout(()=> apply.textContent = 'Uygula', 1200);
+    });
+  </script>
+</body>
+</html>
